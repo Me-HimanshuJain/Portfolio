@@ -19,11 +19,27 @@ export const stats = {
   domains: "4+"
 };
 
-export const skillsData = {
-  'sde-webd': ['React.js', 'Next.js', 'TypeScript', 'JavaScript', 'HTML5', 'CSS3', 'Tailwind CSS', 'Bootstrap', 'Node.js', 'Express.js', 'FastAPI', 'PHP', 'Three.js', 'PostgreSQL', 'PostGIS', 'MongoDB', 'MySQL', 'SQLite', 'Redis', 'Docker', 'Git', 'GitHub', 'REST APIs', 'WebSocket'],
-  'ai-ml': ['Python', 'PyTorch', 'TensorFlow', 'YOLOv8', 'MediaPipe', 'DeepFace', 'OpenCV', 'ONNXRuntime', 'TFLite', 'Scikit-learn', 'Kalman Filter', 'Pandas', 'NumPy', 'MobileNetV3', 'Whisper'],
-  'genai': ['Ollama', 'Local LLMs', 'NVIDIA NIM', 'Whisper', 'ChromaDB', 'FAISS', 'pgvector', 'NLP', 'SentenceTransformers', 'spaCy', 'LangChain', 'OpenAI API'],
-  'data-science': ['Python', 'SQL', 'Pandas', 'NumPy', 'Scikit-learn', 'PostgreSQL', 'PostGIS', 'MySQL', 'Data Analysis', 'Data Visualization', 'K-Means Clustering', 'FAISS']
+export type SkillCategory = 'sde-webd' | 'ai-ml' | 'genai' | 'data-science';
+
+export const skillsData: Record<SkillCategory, string[]> = {
+  'sde-webd': [
+    'React.js', 'Next.js', 'TypeScript', 'JavaScript', 'HTML5', 'CSS3', 'Tailwind CSS', 'Bootstrap', 'Node.js', 'Express.js', 'FastAPI', 'PHP', 'Three.js', 'PostgreSQL', 'PostGIS', 'MongoDB', 'MySQL', 'SQLite', 'Redis', 'Docker', 'Git', 'GitHub', 'REST APIs', 'WebSocket',
+    'Vite', 'Framer Motion', 'C++', 'Kotlin', 'Android SDK', 'Gradle', 'PyQt6', 'Celery', 'SQLAlchemy', 'Drizzle ORM', 'Supabase', 'Stripe API', 'JWT', 'Nginx', 'Pytest'
+  ],
+  'ai-ml': [
+    'Python', 'PyTorch', 'TensorFlow', 'YOLOv8', 'MediaPipe', 'DeepFace', 'OpenCV', 'ONNXRuntime', 'TFLite', 'Scikit-learn', 'Kalman Filter', 'Pandas', 'NumPy', 'MobileNetV3', 'Whisper',
+    'Feature Engineering', 'Model Optimization', 'Jupyter',
+    'Microsoft Azure AI / Azure Custom Vision', 'NVIDIA Jetson Nano / Edge AI', 'IBM AI Fundamentals'
+  ],
+  'genai': [
+    'Ollama', 'Local LLMs', 'NVIDIA NIM', 'Whisper', 'ChromaDB', 'FAISS', 'pgvector', 'NLP', 'SentenceTransformers', 'spaCy', 'LangChain', 'OpenAI API',
+    'TF-IDF',
+    'Google Cloud Vertex AI (Prompt Design)', 'Microsoft AI Foundry'
+  ],
+  'data-science': [
+    'Python', 'SQL', 'Pandas', 'NumPy', 'Scikit-learn', 'PostgreSQL', 'PostGIS', 'MySQL', 'Data Analysis', 'Data Visualization', 'K-Means Clustering', 'FAISS',
+    'Data Preprocessing', 'Feature Engineering', 'Jupyter'
+  ]
 };
 
 export interface ProjectItem {
@@ -270,7 +286,7 @@ export const projects: ProjectItem[] = [
       "Engineered dual user persona flows ('Visually Impaired User' vs. 'Guardian') with emergency contact integration and automated location broadcast capabilities.",
       "Built reactive Android UI using modern MVVM architecture, Kotlin Coroutines for asynchronous ML execution, and native Android TextToSpeech audio feedback."
     ],
-    tech: ["KOTLIN", "ANDROID SDK", "CAMERA2 API", "TENSORFLOW LITE", "TFLITE", "TEXTTOSPEECH", "JAVA 17", "GRADLE", "USB-OTG"],
+    tech: ["KOTLIN", "ANDROID SDK", "CAMERA2 API", "TENSORFLOW LITE", "TFLITE", "TEXTTOSPEECH", "GRADLE", "USB-OTG"],
     github: "https://github.com/Me-HimanshuJain/android_app1",
     live: "#",
     roles: ['ai-ml', 'sde-webd']
@@ -384,7 +400,14 @@ export const competitions = [
   }
 ];
 
-export const certifications = [
+export interface CertificationItem {
+  issuer: string;
+  name: string;
+  file: string;
+  url: string;
+}
+
+export const certifications: CertificationItem[] = [
   {
     issuer: "Anthropic",
     name: "AI Fluency",
@@ -476,6 +499,21 @@ export const certifications = [
     url: "https://github.com/Me-HimanshuJain/Certificates/blob/main/NVIDIA-%20Getting%20Started%20with%20AI%20on%20Jetson%20Nano.pdf"
   }
 ];
+
+const certifiedSkillCertNames: Record<string, string> = {
+  'Google Cloud Vertex AI (Prompt Design)': 'Prompt Design in Vertex AI Skill Badge',
+  'Microsoft Azure AI / Azure Custom Vision': 'Create Vision Models with Azure AI Custom Vision Badge',
+  'Microsoft AI Foundry': 'Develop Computer Vision Solutions with Microsoft Foundry Badge',
+  'NVIDIA Jetson Nano / Edge AI': 'Getting Started with AI on Jetson Nano',
+  'IBM AI Fundamentals': 'Artificial Intelligence Fundamentals',
+};
+
+export const certifiedSkillsMap: Record<string, CertificationItem> = Object.fromEntries(
+  Object.entries(certifiedSkillCertNames).flatMap(([skill, certName]) => {
+    const cert = certifications.find((item) => item.name === certName);
+    return cert ? [[skill, cert]] : [];
+  })
+);
 
 export const honours = [
   {
