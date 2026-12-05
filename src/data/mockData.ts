@@ -32,7 +32,7 @@ export const skillsData: Record<SkillCategory, string[]> = {
     'Microsoft Azure AI / Azure Custom Vision', 'NVIDIA Jetson Nano / Edge AI', 'IBM AI Fundamentals'
   ],
   'genai': [
-    'Ollama', 'Local LLMs', 'NVIDIA NIM', 'Whisper', 'ChromaDB', 'FAISS', 'pgvector', 'NLP', 'SentenceTransformers', 'spaCy', 'LangChain', 'OpenAI API',
+    'Ollama', 'Local LLMs', 'NVIDIA NIM', 'Whisper', 'ChromaDB', 'FAISS', 'pgvector', 'NLP', 'SentenceTransformers', 'spaCy', 'OpenAI API',
     'TF-IDF',
     'Google Cloud Vertex AI (Prompt Design)', 'Microsoft AI Foundry'
   ],
@@ -88,7 +88,7 @@ export const projects: ProjectItem[] = [
       "Developed a high-throughput FastAPI REST API with JWT authentication, role-based access control, automated absence tracking, and CSV/PDF report generation.",
       "Created a responsive administrative dashboard in React 19 + Vite featuring live webcam verification, student registration workflows, and real-time attendance analytics."
     ],
-    tech: ["PYTHON", "FASTAPI", "DEEPFACE", "OPENCV", "ONNXRUNTIME", "TENSORFLOW", "MEDIAPIPE", "REACT 19", "SQLITE", "TAILWIND CSS"],
+    tech: ["PYTHON", "FASTAPI", "DEEPFACE", "OPENCV", "ONNXRUNTIME", "MOBILENETV3", "TENSORFLOW", "MEDIAPIPE", "REACT 19", "SQLITE", "TAILWIND CSS"],
     github: "https://github.com/Me-HimanshuJain/Face_recognition",
     live: "#",
     roles: ['ai-ml', 'sde-webd']
